@@ -11,7 +11,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 viewer="$here/viewer"
 settings="$here/settings.json"
 
-list=$(mktemp -t rex-view)
+list=$(mktemp -t rex-view.XXXXXX)
 trap 'rm -f "$list" "$list.err"' EXIT
 
 notice() {

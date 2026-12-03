@@ -62,7 +62,7 @@ show_image() {
 	case "$(printf '%s' "$file" | tr 'A-Z' 'a-z')" in
 	*.png) ;;
 	*)
-		tmp=$(mktemp -d -t rex-view)
+		tmp=$(mktemp -d -t rex-view.XXXXXX)
 		png=$tmp/image.png
 		sips -s format png "$file" --out "$png" >/dev/null 2>&1 || { rm -rf "$tmp"; notice "Can't read this image: $file"; }
 		;;

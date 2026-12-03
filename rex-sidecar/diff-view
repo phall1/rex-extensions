@@ -36,7 +36,7 @@ fi
 # it. Text with no hunk, such as git's error or "Binary files differ", is left
 # to the viewers below.
 if [ -n "$leaf" ] && printf '%s\n' "$text" | grep -q '^@@'; then
-	patch=$(mktemp -t rex-sidecar-diff)
+	patch=$(mktemp -t rex-sidecar-diff.XXXXXX)
 	trap 'rm -f "$patch"' EXIT
 	trap 'exit' HUP TERM
 	printf '%s\n' "$text" >"$patch"
